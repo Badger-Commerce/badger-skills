@@ -61,7 +61,7 @@ The `jsonComponent` config property must contain a JSON document with `"version"
 | text | text (b) — plain text only | variant, color, align, transform, tracking, textStyle |
 | link | text (b), href (b), action | variant |
 | button | text (b), icon [arrow-right, arrow-left, chevron-right, chevron-left, shopping-cart, shopping-bag, heart, star, check, plus, minus, search, download, upload, external-link, mail, phone, user, log-in, log-out], iconPosition [left, right] (default right), action | variant, color |
-| image | src (b), alt (b) | radius, shadow, width, height |
+| image | src (b), alt (b), href (b), action | radius, shadow, width, height |
 | icon | name (see below), size [xs, sm, md, lg, xl] | color |
 | blockquote | quote (b), author (b), role (b), avatar (b) | variant, color, background |
 
@@ -176,6 +176,8 @@ Reference in components via `"dataSource": "mySource"` prop. Also accessible via
 ## Media
 
 `image` src, `blockquote` avatar, `carousel` image src and `backgroundImage` are used **verbatim** — no base path is added. Use an absolute URL: `shop.productImagePath` from `getDesignBrief` + `/` + the media `url` from the `media` tool (e.g. `//images.bdgr.co.uk/acme/media/hero.jpg`), or a full `https://` URL.
+
+An `image` with an `href` (or a navigate `action`) is drawn as a link, named by its `alt`, so give a linked image alt text that says where it goes (e.g. an app store badge: `"alt": "Get it on Google Play"`). Only a site path (`/p/contact`), an anchor (`#faq`) or an `https`, `http`, `mailto` or `tel` URL is used; anything else (`javascript:`, `data:`, `//host`) is ignored and the image is drawn without a link.
 
 Product images from a data source (productGrid/productCarousel/productCard) are prefixed for you. A bound `{"$ref": "/item/images/0/url"}` is not prefixed, so a relative image path won't load in an `image`.
 
